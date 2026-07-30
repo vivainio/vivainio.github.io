@@ -101,7 +101,7 @@ h1 {
     line-height: 1.5;
 }
 
-.collection { padding-bottom: 6rem; }
+.collection { padding-bottom: 5rem; }
 
 .section-label {
     display: flex;
@@ -216,6 +216,60 @@ h2 {
     line-height: 1.65;
 }
 
+.about {
+    padding: 5rem 0;
+    border-top: 1px solid var(--line);
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: minmax(15rem, 0.8fr) minmax(0, 1.2fr);
+    gap: 4rem;
+    align-items: start;
+}
+
+.about h2 {
+    max-width: 9ch;
+    margin: 0;
+    font-size: clamp(2.6rem, 5vw, 4.5rem);
+}
+
+.about-content p {
+    max-width: 38rem;
+    margin: 0;
+    color: var(--muted);
+    font-family: var(--serif);
+    font-size: clamp(1.15rem, 2vw, 1.4rem);
+    line-height: 1.55;
+}
+
+.profile-links {
+    display: flex;
+    gap: 0.65rem;
+    margin-top: 2rem;
+}
+
+.profile-links a {
+    display: inline-flex;
+    gap: 0.6rem;
+    align-items: center;
+    padding: 0.65rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 2rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: border-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.profile-links a:hover,
+.profile-links a:focus-visible {
+    color: var(--accent);
+    border-color: rgba(200, 80, 61, 0.45);
+    outline: none;
+    transform: translateY(-2px);
+}
+
 footer {
     display: flex;
     justify-content: space-between;
@@ -239,6 +293,11 @@ footer {
     .projects { grid-template-columns: 1fr; }
     .project { min-height: 17rem; padding: 1.5rem; }
     .project-top { margin-bottom: 3.5rem; }
+    .about { padding: 4rem 0; }
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
     footer { flex-direction: column; gap: 0.35rem; }
 }
 
