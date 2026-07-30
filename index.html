@@ -3,34 +3,60 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Ville M. Vainio's landing space</title>
-    <style>
-        :root { color-scheme: light dark; }
-        body {
-            font-family: system-ui, -apple-system, sans-serif;
-            max-width: 38rem;
-            margin: 0 auto;
-            padding: 4rem 1.5rem;
-            line-height: 1.6;
-        }
-        h1 { font-size: 2rem; margin-bottom: 2rem; }
-        ul { list-style: none; padding: 0; }
-        li { margin: 0.75rem 0; }
-        a {
-            color: #2563eb;
-            text-decoration: none;
-            font-size: 1.125rem;
-        }
-        a:hover { text-decoration: underline; }
-    </style>
+    <meta name="description" content="Books, notes, and practical guides by Ville M. Vainio.">
+    <title>Ville M. Vainio — Books & notes</title>
+    <link rel="stylesheet" href="static/css/landing.css">
 </head>
 <body>
-    <h1>Ville M. Vainio's landing space</h1>
-    <ul>
-        <li><a href="https://vivainio.github.io/xml-avant-garde/">XML Avant Garde</a></li>
-        <li><a href="https://vivainio.github.io/raw-ai/">Raw AI</a></li>
-        <li><a href="https://vivainio.github.io/sw-plumber-book/">Software Plumbers</a></li>
-        <li><a href="https://vivainio.github.io/articles/">Ville's Field Notes</a></li>
-    </ul>
+    <div class="page">
+        <header>
+            <a class="mark" href="/" aria-label="Ville M. Vainio, home">Ville M. Vainio</a>
+            <span>Books, guides &amp; field notes</span>
+        </header>
+
+        <main>
+            <section class="intro" aria-labelledby="page-title">
+                <div>
+                    <p class="eyebrow">A small digital library</p>
+                    <h1 id="page-title">Notes from the engine room.</h1>
+                </div>
+                <p class="lede">Practical writing about software, AI, and the machinery beneath both—built from things tried, learned, and worth keeping.</p>
+            </section>
+
+            <section class="collection" aria-labelledby="collection-title">
+                <div class="section-label" id="collection-title">Browse the collection</div>
+                <div class="projects">
+                    <a class="project" href="https://vivainio.github.io/xml-avant-garde/">
+                        <div class="project-top"><span class="number">01 / Guide</span><span class="arrow" aria-hidden="true">↗</span></div>
+                        <h2>XML Avant-Garde</h2>
+                        <p>A hands-on return to XML: XSLT, XPath, XQuery, XSD, Schematron, and the real-world e-invoicing standards built on top.</p>
+                    </a>
+
+                    <a class="project" href="https://vivainio.github.io/raw-ai/">
+                        <div class="project-top"><span class="number">02 / Notes</span><span class="arrow" aria-hidden="true">↗</span></div>
+                        <h2>Raw AI</h2>
+                        <p>Short, candid notes on AI as it is actually used—agents, models, inference, RAG, and frameworks, without the press-release language.</p>
+                    </a>
+
+                    <a class="project" href="https://vivainio.github.io/sw-plumber-book/">
+                        <div class="project-top"><span class="number">03 / Book</span><span class="arrow" aria-hidden="true">↗</span></div>
+                        <h2>Software Plumbers</h2>
+                        <p>A deep look at the invisible machinery beneath software: build systems, dependency resolution, containers, debuggers, and observability.</p>
+                    </a>
+
+                    <a class="project" href="https://vivainio.github.io/articles/">
+                        <div class="project-top"><span class="number">04 / Articles</span><span class="arrow" aria-hidden="true">↗</span></div>
+                        <h2>Ville’s Field Notes</h2>
+                        <p>Practical notes on coding agents, terminal craft, building and shipping small systems, and infrastructure experiments that survived reality.</p>
+                    </a>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <span>Ville M. Vainio</span>
+            <span>Helsinki, Finland</span>
+        </footer>
+    </div>
 </body>
 </html>
