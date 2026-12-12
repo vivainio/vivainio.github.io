@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import RepoSearch from '../components/RepoSearch.astro';
 import EntryGrid from '../components/EntryGrid.astro';
 import { books, writing } from '../data/library';
 import { tools } from '../data/projects';
@@ -16,6 +17,8 @@ import { tools } from '../data/projects';
     </div>
     <p class="lede">Practical writing about software, AI, and the machinery beneath both—built from things tried, learned, and worth keeping.</p>
   </section>
+
+  <RepoSearch />
 
   <section class="collection" aria-labelledby="books-title">
     <div class="section-label" id="books-title">Books</div>

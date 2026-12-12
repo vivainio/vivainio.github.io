@@ -1,0 +1,137 @@
+---
+import { getRepos } from '../data/repos';
+
+const repos = await getRepos();
+---
+<section class="search" aria-label="Search repositories">
+  <div class="search-box">
+    <input
+      id="repo-q"
+      type="search"
+      placeholder={`Search ${repos.length} repositories…`}
+      autocomplete="off"
+      spellcheck="false"
+      role="combobox"
+      aria-expanded="false"
+      aria-controls="repo-results"
+      aria-autocomplete="list"
+    />
+    <kbd aria-hidden="true">/</kbd>
+  </div>
+  <ul id="repo-results" role="listbox" hidden></ul>
+  <script type="application/json" id="repo-data" set:html={JSON.stringify(repos)} />
+</section>
+
+<script>
+  interface R { name: string; description: string; url: string; language: string; topics: string[]; pushedAt: string }
+
+  const repos: R[] = JSON.parse(document.getElementById('repo-data')!.textContent!);
+  const input = document.getElementById('repo-q') as HTMLInputElement;
+  const list = document.getElementById('repo-results') as HTMLUListElement;
+  const MAX = 8;
+  let hits: R[] = [];
+  let active = -1;
+
+  const hay = repos.map((r) => ({
+    r,
+    name: r.name.toLowerCase(),
+    rest: `${r.description} ${r.language} ${r.topics.join(' ')}`.toLowerCase(),
+  }));
+
+  function search(q: string): R[] {
+    const tokens = q.toLowerCase().split(/\s+/).filter(Boolean);
+    if (!tokens.length) return [];
+    const scored: { r: R; s: number }[] = [];
+    for (const h of hay) {
+      let s = 0;
+      let ok = true;
+      for (const t of tokens) {
+        if (h.name === t) s += 100;
+        else if (h.name.startsWith(t)) s += 40;
+        else if (h.name.includes(t)) s += 20;
+        else if (h.rest.includes(t)) s += 5;
+        else { ok = false; break; }
+      }
+      if (ok) scored.push({ r: h.r, s });
+    }
+    // Stable: repos are already newest-first, so ties stay in recency order.
+    return scored.sort((a, b) => b.s - a.s).slice(0, MAX).map((x) => x.r);
+  }
+
+  function render() {
+    list.replaceChildren();
+    hits.forEach((r, i) => {
+      const li = document.createElement('li');
+      li.role = 'option';
+      li.id = `repo-opt-${i}`;
+      li.setAttribute('aria-selected', String(i === active));
+      const a = document.createElement('a');
+      a.href = r.url;
+      const name = document.createElement('strong');
+      name.textContent = r.name;
+      a.append(name);
+      if (r.language) {
+        const lang = document.createElement('span');
+        lang.className = 'lang';
+        lang.textContent = r.language;
+        a.append(lang);
+      }
+      if (r.description) {
+        const d = document.createElement('small');
+        d.textContent = r.description;
+        a.append(d);
+      }
+      li.append(a);
+      list.append(li);
+    });
+    const open = hits.length > 0;
+    list.hidden = !open;
+    input.setAttribute('aria-expanded', String(open));
+    if (active >= 0) input.setAttribute('aria-activedescendant', `repo-opt-${active}`);
+    else input.removeAttribute('aria-activedescendant');
+    if (!open && input.value.trim()) {
+      const li = document.createElement('li');
+      li.className = 'none';
+      li.textContent = 'No matching repositories';
+      list.append(li);
+      list.hidden = false;
+    }
+  }
+
+  input.addEventListener('input', () => {
+    hits = search(input.value);
+    active = -1;
+    render();
+  });
+
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      if (!hits.length) return;
+      e.preventDefault();
+      active = (active + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % hits.length;
+      render();
+    } else if (e.key === 'Enter') {
+      const target = hits[active >= 0 ? active : 0];
+      if (target) location.href = target.url;
+    } else if (e.key === 'Escape') {
+      input.value = '';
+      hits = [];
+      active = -1;
+      render();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === '/' && document.activeElement !== input && !(e.target as HTMLElement).closest('input,textarea')) {
+      e.preventDefault();
+      input.focus();
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!(e.target as HTMLElement).closest('.search')) {
+      hits = [];
+      render();
+    }
+  });
+</script>
