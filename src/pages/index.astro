@@ -1,13 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
-import { projects } from '../data/projects';
-
-const pad = (n: number) => String(n).padStart(2, '0');
+import EntryGrid from '../components/EntryGrid.astro';
+import { books, writing } from '../data/library';
+import { tools } from '../data/projects';
 ---
 <Base
-  title="Ville M. Vainio — Books & notes"
-  description="Books, notes, and practical guides by Ville M. Vainio."
-  tagline="Books, guides & field notes"
+  title="Ville M. Vainio — Books, notes & projects"
+  description="Books, notes, open-source tools and experiments by Ville M. Vainio."
+  tagline="Books, notes &amp; projects"
 >
   <section class="intro" aria-labelledby="page-title">
     <div>
@@ -17,16 +17,24 @@ const pad = (n: number) => String(n).padStart(2, '0');
     <p class="lede">Practical writing about software, AI, and the machinery beneath both—built from things tried, learned, and worth keeping.</p>
   </section>
 
-  <section class="collection" aria-labelledby="collection-title">
-    <div class="section-label" id="collection-title">Browse the collection</div>
+  <section class="collection" aria-labelledby="books-title">
+    <div class="section-label" id="books-title">Books</div>
+    <EntryGrid entries={books} />
+  </section>
+
+  <section class="collection" aria-labelledby="writing-title">
+    <div class="section-label" id="writing-title">Notes &amp; articles</div>
+    <EntryGrid entries={writing} />
+  </section>
+
+  <section class="collection" aria-labelledby="projects-title">
+    <div class="section-label" id="projects-title">Projects &amp; experiments</div>
     <div class="projects">
-      {projects.map((p, i) => (
-        <a class="project" href={p.href}>
-          <div class="project-top"><span class="number">{pad(i + 1)} / {p.label}</span><span class="arrow" aria-hidden="true">↗</span></div>
-          <h2>{p.title}</h2>
-          <p>{p.description}</p>
-        </a>
-      ))}
+      <a class="project project-wide" href="/projects">
+        <div class="project-top"><span class="number">{tools.length} repositories</span><span class="arrow" aria-hidden="true">→</span></div>
+        <h2>Tools, libraries &amp; experiments</h2>
+        <p>Open-source CLIs that make coding agents more capable, developer tools written mostly in Rust, and a shelf of side projects and half-serious ideas.</p>
+      </a>
     </div>
   </section>
 

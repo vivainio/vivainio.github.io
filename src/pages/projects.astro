@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/projects.css';
+import { tools, groups } from '../data/projects';
+---
+<Base
+  title="Projects & experiments — Ville M. Vainio"
+  description="Open-source CLIs and utilities by Ville M. Vainio, mostly built to make coding agents more capable."
+  tagline="Projects &amp; experiments"
+>
+  <section class="intro" aria-labelledby="page-title">
+    <div>
+      <p class="eyebrow">Open source</p>
+      <h1 id="page-title">Things I build.</h1>
+    </div>
+    <p class="lede">Small CLIs and utilities, many of them built to give coding agents (and their humans) a faster way to talk to Jira, Jenkins, Bamboo, Splunk, and the rest of the stack — plus libraries and experiments from the side shelf.</p>
+  </section>
+
+  {groups.map((g) => (
+    <section class="collection" aria-labelledby={`${g.id}-title`}>
+      <div class="section-label" id={`${g.id}-title`}>{g.title}</div>
+      <p class="group-blurb">{g.blurb}</p>
+      <div class="tool-grid">
+        {tools.filter((t) => t.group === g.id).map((t) => (
+          <a class="tool-card" href={t.href}>
+            <span class="tool-tag">{t.tag}</span>
+            <h3>{t.name}</h3>
+            <p>{t.description}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <Fragment slot="footer">
+    <span><a href="/">← Back to Ville M. Vainio</a></span>
+    <span>github.com/vivainio</span>
+  </Fragment>
+</Base>

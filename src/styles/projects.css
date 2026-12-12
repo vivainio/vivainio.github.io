@@ -57,3 +57,11 @@
     .tool-grid { grid-template-columns: 1fr; }
     .tool-card { padding: 1.3rem; }
 }
+
+.group-blurb {
+    margin: -0.6rem 0 1.4rem;
+    color: var(--muted);
+    max-width: 40rem;
+}
+
+.collection + .collection { padding-top: 0; }

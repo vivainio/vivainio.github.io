@@ -309,3 +309,8 @@ footer {
         transition-duration: 0.01ms !important;
     }
 }
+
+.project-wide {
+    grid-column: 1 / -1;
+    min-height: 13rem;
+}
