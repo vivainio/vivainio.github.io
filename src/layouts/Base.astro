@@ -1,0 +1,38 @@
+---
+import '../styles/landing.css';
+
+interface Props {
+  title: string;
+  description: string;
+  tagline: string;
+}
+const { title, description, tagline } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <a class="mark" href="/" aria-label="Ville M. Vainio, home">Ville M. Vainio</a>
+        <span>{tagline}</span>
+      </header>
+
+      <main>
+        <slot />
+      </main>
+
+      <footer>
+        <slot name="footer">
+          <span>Ville M. Vainio</span>
+          <span>Pori, Finland</span>
+        </slot>
+      </footer>
+    </div>
+  </body>
+</html>
